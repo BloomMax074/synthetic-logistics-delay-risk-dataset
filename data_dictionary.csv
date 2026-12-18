@@ -1,0 +1,27 @@
+column,role,type,unit,missing_when,definition_en,definition_vi
+contract_id,metadata,string,identifier,never,"Synthetic identifier derived from seed, stage and index. Group snapshots by this value. It does not identify a deployed contract.","Mã hợp đồng mô phỏng, dùng để nhóm các mốc của cùng một hợp đồng."
+as_of,metadata,timestamp,UTC,never,"Instant at which the prediction is made, in ISO 8601 with a Z suffix.",Thời điểm quan sát theo UTC.
+split,metadata,category,partition,never,"Top-level partition: train, validation or test. Preserve the assigned partition.",Phân vùng dữ liệu. Giữ nguyên khi huấn luyện và đánh giá.
+validation_role,metadata,category,stage,outside validation,"Within validation: selection, calibration_fit or calibration_check. Each has different contracts.",Vai trò của tập xác thực. Để trống ngoài tập xác thực.
+label,target,binary,0 or 1,never,One if simulated completion is strictly after the deadline. Zero includes completion exactly at the deadline. Constant per contract.,Nhãn trễ. Hoàn tất đúng hạn hoặc trước hạn nhận giá trị 0.
+order_weight,weight,float,fraction,never,Reciprocal of the number of snapshots for the contract. Used only for retrospective weighting.,Trọng số bằng nghịch đảo số mốc của hợp đồng. Không dùng để dự báo.
+days_until_deadline,feature,float,days,never,Contract deadline minus observation time.,Số ngày còn lại trước hạn giao.
+days_since_start,feature,float,days,never,Observation time minus the simulated start of transport.,Số ngày từ khi bắt đầu vận chuyển.
+days_since_creation,feature,float,days,never,Observation time minus simulated contract creation time.,Số ngày từ khi tạo hợp đồng.
+origin_to_destination_km,feature,float,km,never,Great-circle distance between the contracted origin and destination.,Khoảng cách cung tròn lớn giữa điểm đi và điểm đến.
+last_report_to_destination_km,feature,float,km,no visible point,Great-circle distance from the last visible point to the destination.,Khoảng cách từ vị trí hợp lệ cuối cùng đến đích.
+remaining_distance_ratio,feature,float,ratio,no visible point or zero initial distance,"Last distance to destination divided by the initial distance, before rounding. Can exceed one.",Tỷ số khoảng cách còn lại trên khoảng cách ban đầu. Có thể lớn hơn 1.
+has_known_position,feature,binary,0 or 1,never,"One if any valid point is visible, including the received origin.","Có ít nhất một vị trí hợp lệ, tính cả điểm xuất phát đã tiếp nhận."
+provider_update_count,feature,integer,count,never,"Number of visible provider reports, excluding the origin.","Số bản tin của nhà vận chuyển, không tính điểm xuất phát."
+warehouse_arrival_count,feature,integer,count,never,Provider reports with event warehouse_arrived.,Số lần báo đến kho.
+warehouse_departure_count,feature,integer,count,never,Provider reports with event warehouse_departed.,Số lần báo rời kho.
+loading_completed_count,feature,integer,count,never,Provider reports with event loading_completed.,Số lần báo hoàn tất xếp hàng.
+waiting_update_count,feature,integer,count,never,"Provider reports with event waiting. A count, not time spent waiting.","Số bản tin báo chờ, không đo thời lượng chờ."
+updates_last_24h,feature,integer,count,never,"Provider reports received within the last 24 hours, including both endpoints.","Số cập nhật nhận trong 24 giờ gần nhất, tính cả hai đầu mút."
+hours_since_last_update,feature,float,hours,no visible point,Hours since receipt of the last visible point in event order.,Số giờ từ khi nhận điểm cuối cùng theo thứ tự sự kiện.
+last_reported_displacement_km,feature,float,km,fewer than two visible points,Great-circle distance between the last two visible points.,Khoảng cách giữa hai vị trí hợp lệ gần nhất.
+total_reported_displacement_km,feature,float,km,no visible point,Sum of successive great-circle distances. Zero for one point. Does not trace the road network.,Tổng độ dịch chuyển qua các vị trí liên tiếp. Bằng 0 khi chỉ có một điểm.
+hours_between_last_updates,feature,float,hours,fewer than two visible points or negative gap,Receipt-time gap between the last two visible points ordered by event time.,Chênh lệch giờ nhận giữa hai điểm cuối theo thứ tự sự kiện.
+last_event_type,feature,category,token,never,Event type of last visible point. The token no_update means no visible point.,Loại sự kiện cuối. Giá trị no_update khi chưa có vị trí.
+current_transport_mode,feature,category,token,never,"Mode of last visible point or, if none, the contracted mode. A multimodal trip can report a single-leg mode.","Phương thức tại vị trí cuối, nếu chưa có vị trí thì dùng phương thức hợp đồng."
+last_location_source,feature,category,token,never,"Source of last visible point: start_origin, provider_update or the literal token none.",Nguồn vị trí cuối. Giá trị none khi chưa có vị trí.

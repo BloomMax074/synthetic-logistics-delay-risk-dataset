@@ -1,0 +1,111 @@
+{
+  "threshold": 0.65,
+  "decision": "Classify scores >= 0.65 as late. The original cohort was evaluated retrospectively at this threshold. It was fixed before the four replication experiments.",
+  "design": "Select the configuration with maximum weighted selection AP in each family. Fit a sigmoid using calibration_fit and keep it only if it lowers weighted Brier on calibration_check. Select the family with maximum AP on calibration_check. No test tuning.",
+  "replication": "The original experiment reused the original fitted models. The standalone scripts refit all three families separately on each seed, including the original. They save test scores after the calibration decision and compare results with archived reference tables.",
+  "numeric": [
+    "days_until_deadline",
+    "days_since_start",
+    "days_since_creation",
+    "origin_to_destination_km",
+    "last_report_to_destination_km",
+    "remaining_distance_ratio",
+    "has_known_position",
+    "provider_update_count",
+    "warehouse_arrival_count",
+    "warehouse_departure_count",
+    "loading_completed_count",
+    "waiting_update_count",
+    "updates_last_24h",
+    "hours_since_last_update",
+    "last_reported_displacement_km",
+    "total_reported_displacement_km",
+    "hours_between_last_updates"
+  ],
+  "categorical": [
+    "last_event_type",
+    "current_transport_mode",
+    "last_location_source"
+  ],
+  "grids": {
+    "LogisticRegression": [
+      {
+        "C": 0.1,
+        "max_iter": 2000
+      },
+      {
+        "C": 1.0,
+        "max_iter": 2000
+      },
+      {
+        "C": 10.0,
+        "max_iter": 2000
+      }
+    ],
+    "RandomForestClassifier": [
+      {
+        "n_estimators": 200,
+        "max_depth": 12,
+        "min_samples_leaf": 10,
+        "n_jobs": 4
+      },
+      {
+        "n_estimators": 200,
+        "max_depth": null,
+        "min_samples_leaf": 5,
+        "n_jobs": 4
+      },
+      {
+        "n_estimators": 200,
+        "max_depth": null,
+        "min_samples_leaf": 15,
+        "n_jobs": 4
+      }
+    ],
+    "HistGradientBoostingClassifier": [
+      {
+        "max_iter": 200,
+        "max_leaf_nodes": 15,
+        "learning_rate": 0.05,
+        "l2_regularization": 1.0,
+        "early_stopping": false
+      },
+      {
+        "max_iter": 200,
+        "max_leaf_nodes": 31,
+        "learning_rate": 0.05,
+        "l2_regularization": 1.0,
+        "early_stopping": false
+      },
+      {
+        "max_iter": 200,
+        "max_leaf_nodes": 15,
+        "learning_rate": 0.1,
+        "l2_regularization": 1.0,
+        "early_stopping": false
+      }
+    ]
+  },
+  "preprocessing": "Training median with missing indicators, scale numeric inputs only for LR. Dense one-hot encoding with unseen categories ignored.",
+  "weighting": "each contract has total weight 1; training weights rescaled to mean 1",
+  "calibration": {
+    "clip": 1e-06,
+    "C": 1000000.0,
+    "max_iter": 1000,
+    "criterion": "Use sigmoid only for a strictly smaller weighted Brier score on calibration_check."
+  },
+  "baselines": {
+    "Majority": "hard class 1 if training prevalence >= .5, else 0",
+    "Prior": "train contract prevalence",
+    "TimeLR": "logistic C=1 trained with train weights on days_until_deadline only",
+    "Remaining": "score u=elapsed/(elapsed+remaining); flag when 65% of budget used",
+    "Rule": "clip(0.5 + 0.5*(r+u-1) + 0.15*waiting + 0.10*stale,0,1). r=remaining_distance_ratio, missing=1-u; waiting if last_event_type waiting; stale if last receipt age > 25% of commitment, missing age=elapsed. Heuristic, not probability. No tuning."
+  },
+  "environment": {
+    "python": "3.11.0",
+    "sklearn": "1.7.1",
+    "numpy": "2.2.6",
+    "pandas": "2.3.1",
+    "joblib": "1.5.1"
+  }
+}

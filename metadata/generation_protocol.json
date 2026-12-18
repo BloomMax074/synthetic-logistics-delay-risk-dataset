@@ -1,0 +1,171 @@
+{
+  "feature_version": "trajectory-v1",
+  "node": "v22.21.0",
+  "seeds": [
+    20261113,
+    26000001,
+    26000002,
+    26000003,
+    26000004
+  ],
+  "seed_selection": "original plus first four from 26000001 without 32-bit simulator stream collisions across all 30000 contracts; no outcomes used",
+  "config": {
+    "version": "trajectory_v1",
+    "featureVersion": "trajectory-v1",
+    "seed": 20261113,
+    "contracts": 6000,
+    "maxSnapshotIntervalHours": 6,
+    "shortTripIntervals": 8,
+    "modes": [
+      "road",
+      "sea",
+      "air",
+      "rail",
+      "multimodal"
+    ],
+    "speedKmh": {
+      "road": [
+        35,
+        65
+      ],
+      "sea": [
+        20,
+        35
+      ],
+      "air": [
+        550,
+        780
+      ],
+      "rail": [
+        30,
+        60
+      ]
+    },
+    "routeFactor": {
+      "road": 1.35,
+      "sea": 1.25,
+      "air": 1.05,
+      "rail": 1.3
+    },
+    "handlingHours": {
+      "road": [
+        0.4,
+        3
+      ],
+      "sea": [
+        4,
+        16
+      ],
+      "air": [
+        1,
+        4
+      ],
+      "rail": [
+        1,
+        5
+      ]
+    },
+    "deadlineFactor": [
+      0.85,
+      1.45
+    ],
+    "legDisruptionProbability": 0.16,
+    "extraQueueProbability": 0.18,
+    "deletionProbability": 0.06,
+    "stages": [
+      {
+        "name": "train",
+        "split": "train",
+        "count": 3600,
+        "from": "2024-01-01T00:00:00Z",
+        "days": 60
+      },
+      {
+        "name": "selection",
+        "split": "validation",
+        "count": 600,
+        "from": "2024-06-01T00:00:00Z",
+        "days": 14
+      },
+      {
+        "name": "calibration_fit",
+        "split": "validation",
+        "count": 300,
+        "from": "2024-10-01T00:00:00Z",
+        "days": 14
+      },
+      {
+        "name": "calibration_check",
+        "split": "validation",
+        "count": 300,
+        "from": "2025-02-01T00:00:00Z",
+        "days": 14
+      },
+      {
+        "name": "test",
+        "split": "test",
+        "count": 1200,
+        "from": "2025-06-01T00:00:00Z",
+        "days": 30
+      }
+    ]
+  },
+  "metadata": [
+    "contract_id",
+    "as_of",
+    "split",
+    "validation_role",
+    "label",
+    "order_weight"
+  ],
+  "files": [
+    {
+      "seed": 20261113,
+      "role": "original",
+      "file": "data/dataset_20261113.csv",
+      "contracts": 6000,
+      "snapshots": 63132,
+      "late_contracts": 3576,
+      "sha256": "9af787b10d30abcc0cb5b2db01bd148b1f1172ae5357a6bbd376fc8bd3a7f90b"
+    },
+    {
+      "seed": 26000001,
+      "role": "replication",
+      "file": "data/dataset_26000001.csv",
+      "contracts": 6000,
+      "snapshots": 63613,
+      "late_contracts": 3567,
+      "sha256": "bbeea0bcdb667dfddb08f0fd0cdf2cd075bd1a73cab80860a28b3900743596e8"
+    },
+    {
+      "seed": 26000002,
+      "role": "replication",
+      "file": "data/dataset_26000002.csv",
+      "contracts": 6000,
+      "snapshots": 63531,
+      "late_contracts": 3507,
+      "sha256": "f85111cf1bcf0df6d0c54bc9161fe5e341751411ea0cf77404159b2098c82315"
+    },
+    {
+      "seed": 26000003,
+      "role": "replication",
+      "file": "data/dataset_26000003.csv",
+      "contracts": 6000,
+      "snapshots": 63094,
+      "late_contracts": 3484,
+      "sha256": "3d6a4317fa9c5cf0b3bec0cde34c2ec5bca03ed25eaf88f7fa43d85d8bcd32d0"
+    },
+    {
+      "seed": 26000004,
+      "role": "replication",
+      "file": "data/dataset_26000004.csv",
+      "contracts": 6000,
+      "snapshots": 63112,
+      "late_contracts": 3592,
+      "sha256": "14b7ecb3b11b2d74bd1c7db1c862bc3d1eaa2108e4a6d5a73a4a0c64364bdc6d"
+    }
+  ],
+  "source": "Synthetic only. Contract IDs are deterministic digest prefixes. Calendar dates index simulated stages.",
+  "label": "1 if completion is strictly later than deadline, else 0.",
+  "observations": "Start at transport start. Repeat every promised duration / 8, bounded to 15 minutes through 6 hours. Stop strictly before deadline or completion."
+}

@@ -1,0 +1,27 @@
+column,missing,observed,observed_categories
+contract_id,0,316482,
+as_of,0,316482,
+split,0,316482,
+validation_role,253520,62962,
+label,0,316482,
+order_weight,0,316482,
+days_until_deadline,0,316482,
+days_since_start,0,316482,
+days_since_creation,0,316482,
+origin_to_destination_km,0,316482,
+last_report_to_destination_km,30000,286482,
+remaining_distance_ratio,30000,286482,
+has_known_position,0,316482,
+provider_update_count,0,316482,
+warehouse_arrival_count,0,316482,
+warehouse_departure_count,0,316482,
+loading_completed_count,0,316482,
+waiting_update_count,0,316482,
+updates_last_24h,0,316482,
+hours_since_last_update,30000,286482,
+last_reported_displacement_km,63270,253212,
+total_reported_displacement_km,30000,286482,
+hours_between_last_updates,63270,253212,
+last_event_type,0,316482,arrived | departed | in_transit | loading_completed | loading_started | no_update | waiting | warehouse_arrived | warehouse_departed
+current_transport_mode,0,316482,air | multimodal | rail | road | sea
+last_location_source,0,316482,none | provider_update | start_origin
